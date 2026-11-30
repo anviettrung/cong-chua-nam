@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gửi Công Chúa Nấm 🍄</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600;700&display=swap&subset=vietnamese" rel="stylesheet">
+<style>
+  [hidden]{display:none!important}
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --pink:#ff6b8b; --red:#e63950; --cream:#fff7ef; --ink:#5a3341; --soft:#ffe3ea; --green:#7cc47f;
+  }
+  html,body{min-height:100%}
+  body{
+    font-family:'Quicksand',system-ui,sans-serif; color:var(--ink);
+    background:linear-gradient(180deg,#ffe6ee 0%,#fff3e6 45%,#eaf7e4 100%);
+    overflow-x:hidden; -webkit-tap-highlight-color:transparent;
+  }
+  /* chấm nấm bay nền */
+  .floaty{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+  .floaty span{position:absolute;bottom:-60px;font-size:24px;opacity:.55;animation:rise linear infinite}
+  @keyframes rise{to{transform:translateY(-115vh) rotate(360deg)}}
+
+  main{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:28px 20px 60px}
+
+  /* cây nấm vẽ bằng CSS */
+  .mushroom{width:150px;margin:6px auto 0;position:relative;animation:bob 3s ease-in-out infinite}
+  @keyframes bob{50%{transform:translateY(-8px) rotate(-2deg)}}
+  .cap{width:150px;height:88px;background:var(--red);border-radius:80px 80px 26px 26px;position:relative;
+       box-shadow:inset -10px -8px 0 rgba(0,0,0,.08)}
+  .cap i{position:absolute;background:#fff;border-radius:50%}
+  .cap i:nth-child(1){width:26px;height:22px;left:22px;top:22px}
+  .cap i:nth-child(2){width:34px;height:28px;left:60px;top:8px}
+  .cap i:nth-child(3){width:22px;height:20px;right:20px;top:30px}
+  .cap i:nth-child(4){width:16px;height:14px;left:52px;top:52px}
+  .cap i:nth-child(5){width:14px;height:12px;right:46px;top:60px}
+  .crown{position:absolute;top:-30px;left:50%;transform:translateX(-50%);font-size:34px}
+  .stem{width:78px;height:62px;background:var(--cream);margin:-6px auto 0;border-radius:12px 12px 32px 32px;position:relative;
+        box-shadow:inset -6px -4px 0 rgba(0,0,0,.05)}
+  .eye{position:absolute;top:18px;width:9px;height:12px;background:var(--ink);border-radius:50%}
+  .eye.l{left:22px}.eye.r{right:22px}
+  .blush{position:absolute;top:32px;width:14px;height:8px;background:#ffb3c4;border-radius:50%}
+  .blush.l{left:10px}.blush.r{right:10px}
+  .smile{position:absolute;top:30px;left:50%;transform:translateX(-50%);width:16px;height:9px;border:3px solid var(--ink);border-top:none;border-radius:0 0 16px 16px}
+
+  h1{font-family:'Dancing Script',cursive;font-size:clamp(34px,11vw,46px);color:var(--red);text-align:center;margin-top:18px;line-height:1.1}
+  .sub{text-align:center;font-weight:600;color:var(--pink);margin-top:6px;letter-spacing:.3px}
+
+  .card{background:rgba(255,255,255,.82);backdrop-filter:blur(6px);border-radius:24px;padding:22px 20px;margin-top:22px;
+        box-shadow:0 10px 30px rgba(230,57,80,.12);border:2px dashed #ffc2cf}
+  .card p{font-size:17px;line-height:1.7}
+  .card p+p{margin-top:12px}
+  .hl{color:var(--red);font-weight:700}
+
+  .info{display:grid;gap:10px;margin-top:18px}
+  .row{display:flex;gap:12px;align-items:center;background:var(--soft);border-radius:16px;padding:12px 14px;font-weight:600}
+  .row b{font-size:24px;width:32px;text-align:center}
+  .row small{display:block;font-weight:500;opacity:.75;font-size:13px}
+
+  .ask{text-align:center;margin-top:28px}
+  .ask h2{font-family:'Dancing Script',cursive;font-size:34px;color:var(--red)}
+  .btns{position:relative;height:130px;margin-top:14px}
+  .btn{position:absolute;top:20px;border:none;border-radius:999px;padding:14px 30px;font:700 18px 'Quicksand',sans-serif;cursor:pointer;white-space:nowrap;
+       transition:transform .15s, left .25s, top .25s}
+  .btn:active{transform:scale(.95)}
+  #yes{left:calc(50% - 140px);background:linear-gradient(135deg,var(--pink),var(--red));color:#fff;box-shadow:0 8px 20px rgba(230,57,80,.35);
+       animation:pulse 1.6s ease-in-out infinite}
+  @keyframes pulse{50%{transform:scale(1.07)}}
+  #no{left:calc(50% + 14px);background:#fff;color:var(--ink);border:2px solid #ffc2cf}
+
+  .done{display:none;text-align:center;margin-top:10px}
+  .done.show{display:block;animation:pop .5s ease}
+  @keyframes pop{from{transform:scale(.7);opacity:0}}
+  .done p{font-size:18px;font-weight:600;line-height:1.6;margin-top:8px}
+  .done .big{font-size:52px}
+
+  .photo{margin-top:34px;text-align:center}
+  .photo h3{font-family:'Dancing Script',cursive;font-size:30px;color:var(--red)}
+  .hint{font-size:13px;opacity:.65;margin-top:4px}
+  .frame{margin:14px auto 0;padding:10px 10px 44px;background:#fff;border-radius:6px;box-shadow:0 12px 30px rgba(0,0,0,.15);
+         transform:rotate(-2deg);max-width:340px;position:relative}
+  .frame img{display:block;width:100%;border-radius:3px;cursor:zoom-in;outline-offset:4px}
+  .frame .cap-text{position:absolute;left:0;right:0;bottom:10px;font-family:'Dancing Script',cursive;font-size:22px;color:var(--ink)}
+  .frame::before{content:'🌷';position:absolute;top:-18px;right:-10px;font-size:34px;transform:rotate(15deg)}
+
+  footer{text-align:center;margin-top:36px;font-size:14px;opacity:.7}
+
+  /* lightbox */
+  .lb{position:fixed;inset:0;background:rgba(20,8,14,.92);z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px}
+  .lb img{max-width:100%;max-height:82vh;object-fit:contain;border-radius:6px}
+  .lb .lb-cap{color:#fff;margin-top:12px;font-size:15px;text-align:center}
+  .lb button{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:none;background:rgba(255,255,255,.18);color:#fff;font-size:26px;cursor:pointer}
+
+  .heart{position:fixed;z-index:40;pointer-events:none;font-size:26px;animation:burst 1.8s ease-out forwards}
+  @keyframes burst{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
+
+  /* nút nhạc */
+  .music{position:fixed;top:14px;right:14px;z-index:30;width:48px;height:48px;border-radius:50%;border:2px solid #ffc2cf;
+         background:rgba(255,255,255,.9);font-size:22px;cursor:pointer;box-shadow:0 6px 16px rgba(230,57,80,.2);
+         display:flex;align-items:center;justify-content:center}
+  .music.on{animation:spin 4s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .music-tip{position:fixed;top:24px;right:72px;z-index:30;background:#fff;color:var(--red);font-weight:700;font-size:13px;
+             padding:6px 12px;border-radius:999px;box-shadow:0 4px 12px rgba(230,57,80,.18);animation:nudge 1.2s ease-in-out infinite}
+  @keyframes nudge{50%{transform:translateX(-5px)}}
+</style>
+</head>
+<body>
+<div class="floaty" id="floaty"></div>
+<button class="music" id="music" aria-label="Bật/tắt nhạc">🎵</button>
+<div class="music-tip" id="musicTip">Chạm để nghe nhạc 🎶</div>
+
+<main>
+  <div class="mushroom" aria-hidden="true">
+    <div class="crown">👑</div>
+    <div class="cap"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="stem"><span class="eye l"></span><span class="eye r"></span><span class="blush l"></span><span class="blush r"></span><span class="smile"></span></div>
+  </div>
+
+  <h1>Gửi Công Chúa Nấm</h1>
+  <div class="sub">một lời mời nhỏ xinh 💌</div>
+
+  <div class="card">
+    <p>Công chúa Nấm của anh ơi 🍄</p>
+    <p>Chiều mai trời đẹp lắm, mà trời đẹp thì phải có <span class="hl">công chúa xinh</span> đứng giữa khung hình mới trọn vẹn.</p>
+    <p>Nên anh xin phép được mời em <span class="hl">đi chơi và chụp ảnh</span> cùng anh nhé. Anh lo phần cầm máy, em chỉ cần lo phần cười thật tươi thôi 📸</p>
+
+    <div class="info">
+      <div class="row"><b>📅</b><div>Chiều mai<small>Thứ Ba, 01/12</small></div></div>
+      <div class="row"><b>📸</b><div>Đi chơi &amp; chụp thật nhiều ảnh<small>em chọn váy, anh chọn góc</small></div></div>
+      <div class="row"><b>🍦</b><div>Có kèm đồ ăn vặt<small>công chúa muốn ăn gì cũng được</small></div></div>
+    </div>
+  </div>
+
+  <div class="ask">
+    <h2>Em đi với anh nhé?</h2>
+    <div class="btns" id="btns">
+      <button class="btn" id="yes">Đồng ý 💖</button>
+      <button class="btn" id="no">Không 🙈</button>
+    </div>
+    <div class="done" id="done">
+      <div class="big">🥰🍄💐</div>
+      <p>Yeahhh! Công chúa đã đồng ý rồi!<br>Chiều mai anh qua đón em nha.<br>Nhớ mặc thật xinh đó 💕</p>
+    </div>
+  </div>
+
+  <div class="photo">
+    <h3>Hoa này dành cho em</h3>
+    <div class="hint">Bấm vào ảnh để xem cỡ lớn</div>
+    <div class="frame">
+      <img id="photo" src="anh.jpg" alt="Anh cầm hoa chờ công chúa Nấm" tabindex="0" role="button">
+      <div class="cap-text">chờ em chiều mai 🌸</div>
+    </div>
+  </div>
+
+  <footer>Từ người thương em nhất 💗</footer>
+</main>
+
+<div class="lb" id="lb" hidden>
+  <button id="lbClose" aria-label="Đóng">×</button>
+  <img id="lbImg" alt="">
+  <div class="lb-cap" id="lbCap"></div>
+</div>
+
+<script>
+  // nền nấm, tim bay
+  const icons=['🍄','💗','🌸','✨','💕'];
+  const fl=document.getElementById('floaty');
+  for(let i=0;i<14;i++){
+    const s=document.createElement('span');
+    s.textContent=icons[i%icons.length];
+    s.style.left=Math.random()*100+'%';
+    s.style.fontSize=(16+Math.random()*18)+'px';
+    s.style.animationDuration=(9+Math.random()*10)+'s';
+    s.style.animationDelay=(-Math.random()*15)+'s';
+    fl.appendChild(s);
+  }
+
+  // nút "Không" chạy trốn
+  const no=document.getElementById('no'), btns=document.getElementById('btns');
+  const noTexts=['Không 🙈','Chắc chưa? 🥺','Nghĩ lại đi mà','Bấm nhầm rồi 😝','Không có nút này đâu','Đồng ý đi màaa 💕'];
+  let n=0;
+  function runAway(e){
+    e.preventDefault();
+    const w=btns.clientWidth-no.offsetWidth, h=btns.clientHeight-no.offsetHeight;
+    no.style.left=Math.max(0,Math.random()*w)+'px';
+    no.style.top=Math.max(0,Math.random()*h)+'px';
+    no.textContent=noTexts[++n%noTexts.length];
+  }
+  no.addEventListener('touchstart',runAway,{passive:false});
+  no.addEventListener('mouseenter',runAway);
+  no.addEventListener('click',runAway);
+
+  // nút "Đồng ý"
+  document.getElementById('yes').addEventListener('click',()=>{
+    btns.hidden=true;
+    document.getElementById('done').classList.add('show');
+    const cx=innerWidth/2, cy=innerHeight/2;
+    for(let i=0;i<40;i++){
+      const h=document.createElement('div');
+      h.className='heart';
+      h.textContent=['💖','🍄','💐','💕','✨'][i%5];
+      h.style.left=cx+'px'; h.style.top=cy+'px';
+      const a=Math.random()*Math.PI*2, d=120+Math.random()*220;
+      h.style.setProperty('--dx',Math.cos(a)*d+'px');
+      h.style.setProperty('--dy',Math.sin(a)*d+'px');
+      h.style.setProperty('--r',(Math.random()*720-360)+'deg');
+      document.body.appendChild(h);
+      setTimeout(()=>h.remove(),1900);
+    }
+    if(navigator.vibrate) navigator.vibrate([60,40,60]);
+    startMusic(); chime();
+  });
+
+  // phóng to ảnh
+  const photo=document.getElementById('photo'), lb=document.getElementById('lb');
+  const lbImg=document.getElementById('lbImg'), lbCap=document.getElementById('lbCap');
+  function openLb(){ lbImg.src=photo.src; lbImg.alt=photo.alt; lbCap.textContent=photo.alt; lb.hidden=false; document.getElementById('lbClose').focus(); }
+  function closeLb(){ lb.hidden=true; photo.focus(); }
+  photo.addEventListener('click',openLb);
+  photo.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openLb(); } });
+  lb.addEventListener('click',e=>{ if(e.target!==lbImg) closeLb(); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!lb.hidden) closeLb(); });
+
+  // ===== Nhạc hộp nhạc tự soạn, phát bằng Web Audio =====
+  let ctx=null, master=null, playing=false, timer=null, step=0, nextT=0;
+  const STEP=0.3; // một nốt móc đơn (~100 bpm)
+  const _=null;
+  // 8 ô nhịp x 8 nốt: C - Am - F - G - C - Am - F - G→C
+  const MEL=[76,79,84,79,81,79,76,_,  72,76,81,76,79,76,72,_,
+             77,81,84,81,79,77,76,74, 74,79,83,79,81,79,74,_,
+             76,79,84,79,88,86,84,_,  81,84,88,84,86,84,81,_,
+             77,81,84,86,84,81,79,77, 79,74,71,74,72,_,_,_];
+  const ROOT=[48,45,41,43,48,45,41,43];
+  const hz=m=>440*Math.pow(2,(m-69)/12);
+
+  function bell(m,t,vol,len){
+    [[1,1],[2,.28],[3,.08]].forEach(([mul,g])=>{
+      const o=ctx.createOscillator(), a=ctx.createGain();
+      o.type='sine'; o.frequency.value=hz(m)*mul;
+      a.gain.setValueAtTime(0,t);
+      a.gain.linearRampToValueAtTime(vol*g,t+.006);
+      a.gain.exponentialRampToValueAtTime(.0001,t+len/mul);
+      o.connect(a); a.connect(master); o.start(t); o.stop(t+len+.05);
+    });
+  }
+  function pad(m,t,vol,len){
+    const o=ctx.createOscillator(), a=ctx.createGain();
+    o.type='triangle'; o.frequency.value=hz(m);
+    a.gain.setValueAtTime(0,t);
+    a.gain.linearRampToValueAtTime(vol,t+.02);
+    a.gain.exponentialRampToValueAtTime(.0001,t+len);
+    o.connect(a); a.connect(master); o.start(t); o.stop(t+len+.05);
+  }
+  function tick(){
+    while(nextT<ctx.currentTime+.15){
+      const i=step%64, bar=Math.floor(i/8), pos=i%8, r=ROOT[bar];
+      if(MEL[i]!==null) bell(MEL[i],nextT,.22,1.4);
+      if(pos===0) pad(r,nextT,.10,1.1);
+      if(pos===2) pad(r+7,nextT,.06,.8);
+      if(pos===4) pad(r+12,nextT,.07,.9);
+      if(pos===6) pad(r+7,nextT,.06,.8);
+      nextT+=STEP; step++;
+    }
+  }
+  function ensureCtx(){
+    if(ctx) return;
+    try{ if(navigator.audioSession) navigator.audioSession.type='playback'; }catch(e){}
+    ctx=new (window.AudioContext||window.webkitAudioContext)();
+    master=ctx.createGain(); master.gain.value=.55;
+    // vang nhẹ cho êm
+    const dl=ctx.createDelay(), fb=ctx.createGain(), wet=ctx.createGain(), lp=ctx.createBiquadFilter();
+    dl.delayTime.value=.27; fb.gain.value=.3; wet.gain.value=.25; lp.type='lowpass'; lp.frequency.value=2800;
+    master.connect(ctx.destination);
+    master.connect(dl); dl.connect(lp); lp.connect(fb); fb.connect(dl); lp.connect(wet); wet.connect(ctx.destination);
+  }
+  const btn=document.getElementById('music'), tip=document.getElementById('musicTip');
+  function startMusic(){
+    ensureCtx(); ctx.resume();
+    if(playing) return;
+    playing=true; nextT=ctx.currentTime+.05;
+    timer=setInterval(tick,25);
+    btn.textContent='🎵'; btn.classList.add('on'); tip.hidden=true;
+  }
+  function stopMusic(){
+    playing=false; clearInterval(timer);
+    btn.textContent='🔇'; btn.classList.remove('on');
+  }
+  function chime(){
+    const t=ctx.currentTime+.02;
+    [84,88,91,96].forEach((m,i)=>bell(m,t+i*.08,.18,1.2));
+  }
+  btn.addEventListener('click',e=>{ e.stopPropagation(); playing?stopMusic():startMusic(); });
+  // lần chạm đầu tiên ở bất kỳ đâu thì bật nhạc
+  let firstDone=false;
+  function first(e){
+    if(firstDone||e.target===btn) return;
+    firstDone=true; startMusic();
+  }
+  document.addEventListener('touchend',first,{passive:true});
+  document.addEventListener('click',first);
+  btn.addEventListener('click',()=>{firstDone=true;});
+</script>
+</body>
+</html>
